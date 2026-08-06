@@ -132,72 +132,59 @@ function App() {
 
   return (
     <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
       <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+      <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
       
       <style>{`
-        .hero-slide {
-          height: 100vh;
-          background-size: cover;
-          background-position: center;
-          position: relative;
+        :root{
+          --bg:#ffffff;
+          --muted:#6c757d;
+          --accent:#0d6efd;
+          --surface:#f8f9fa;
+          --glass: rgba(255,255,255,0.65);
+          --radius-lg: 14px;
+          --max-width: 1200px;
         }
-        .hero-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.4);
-        }
-        .navbar-scrolled {
-          background: rgba(255, 255, 255, 0.95) !important;
-          backdrop-filter: blur(10px);
-          box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-        }
-        .gradient-text {
-          background: linear-gradient(to right, #212529, #6c757d);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-        .collection-img {
-          aspect-ratio: 4/5;
-          object-fit: cover;
-          transition: transform 0.7s ease;
-        }
-        .collection-img:hover {
-          transform: scale(1.1);
-        }
-        .product-img {
-          aspect-ratio: 1;
-          object-fit: cover;
-          transition: transform 0.7s ease;
-        }
-        .product-img:hover {
-          transform: scale(1.1);
-        }
-        .card-hover {
-          transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-          transform: scale(1.05);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        }
-        .carousel-indicators {
-          bottom: 2rem;
-        }
-        .carousel-indicators button {
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background-color: rgba(255, 255, 255, 0.5);
-        }
-        .carousel-indicators button.active {
-          background-color: white;
-        }
-        .fade-slide {
-          transition: opacity 1s ease-in-out;
+
+        *{box-sizing:border-box}
+        html,body,#root{height:100%}
+        body{font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#111}
+
+        /* accessible skip link visible on focus */
+        .skip-link{position:absolute;left:0;top:-40px;background:#111;color:#fff;padding:8px 12px;border-radius:6px;z-index:1050}
+        .skip-link:focus{top:12px}
+
+        .hero-slide{height:calc(100vh - 72px);background-size:cover;background-position:center;position:relative;display:flex;align-items:center}
+        .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));backdrop-filter: blur(2px)}
+        .navbar-scrolled{background:var(--glass)!important;backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(16,24,40,0.08)}
+        .gradient-text{background:linear-gradient(90deg,#111,#6c757d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+        .collection-img{aspect-ratio:4/5;object-fit:cover;border-radius:12px;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+        .collection-img:hover{transform:translateY(-6px) scale(1.03)}
+
+        .product-img{aspect-ratio:1;object-fit:cover;border-radius:10px;transition:transform .45s ease}
+        .product-img:hover{transform:scale(1.05)}
+
+        .card-hover{transition:all .25s ease;border-radius:12px}
+        .card-hover:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,6,23,0.08)}
+
+        .carousel-indicators{bottom:2.5rem}
+        .carousel-indicators button{width:12px;height:12px;border-radius:50%;background-color:rgba(255,255,255,0.45)}
+        .carousel-indicators button.active{background-color:white}
+
+        .fade-slide{transition:opacity 1s ease-in-out}
+
+        .badge-new{background-color:#198754!important}
+        .badge-sale{background-color:#dc3545!important}
+        .badge-bestseller{background-color:#0d6efd!important}
+        .badge-limited{background-color:#6f42c1!important}
+
+        footer a{color:var(--muted);text-decoration:none}
+        @media (max-width:991px){ .hero-slide{height:60vh} }
+      `}</style>
         }
         .badge-new { background-color: #198754 !important; }
         .badge-sale { background-color: #dc3545 !important; }
@@ -205,7 +192,8 @@ function App() {
         .badge-limited { background-color: #6f42c1 !important; }
       `}</style>
       
-      <div className="min-vh-100 bg-white text-dark">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <main id="main-content" className="min-vh-100 bg-white text-dark" tabIndex="-1">
         {/* Navigation */}
         <nav className={`navbar navbar-expand-lg fixed-top transition-all ${
           scrollY > 50 ? 'navbar-scrolled' : ''
